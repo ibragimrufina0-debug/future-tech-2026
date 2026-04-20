@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Future Technologies Presentation</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <header>
+        <h1>Welcome to Future Technologies 2026</h1>
+    </header>
+    
+    <section id="slider">
+        <div class="slides">
+            <div class="slide showing">Slide 1 Content</div>
+            <div class="slide">Slide 2 Content</div>
+            <div class="slide">Slide 3 Content</div>
+        </div>
+        <button id="next">Next</button>
+        <button id="prev">Previous</button>
+    </section>
+
+    <section id="chatbot">
+        <div id="chatbot-container">
+            <div id="chatbot-output"></div>
+            <input type="text" id="user-input" placeholder="Ask me anything...">
+            <button id="send-btn">Send</button>
+        </div>
+    </section>
+
+    <script>
+        // Slider functionality
+        let index = 0;
+        const slides = $('.slide');
+        const totalSlides = slides.length;
+
+        $('#next').click(() => {
+            slides.eq(index).removeClass('showing');
+            index = (index + 1) % totalSlides;
+            slides.eq(index).addClass('showing');
+        });
+
+        $('#prev').click(() => {
+            slides.eq(index).removeClass('showing');
+            index = (index - 1 + totalSlides) % totalSlides;
+            slides.eq(index).addClass('showing');
+        });
+        
+        // Chatbot functionality
+        $('#send-btn').click(() => {
+            const userInput = $('#user-input').val();
+            $('#chatbot-output').append(`<div>User: ${userInput}</div>`);
+            // Simulating AI response
+            $('#chatbot-output').append(`<div>Chatbot: This is a simulated response.</div>`);
+            $('#user-input').val('');
+        });
+    </script>
+</body>
+</html>
